@@ -1,0 +1,51 @@
+SAMPLE TECHNICAL TROUBLESHOOTING GUIDE
+Synthetic document for ResolveAI capstone training only.
+This guide contains general, fictional troubleshooting suggestions. It is not a substitute for organization-specific IT instructions.
+
+1. Cannot sign in to an application
+- Check that the username is entered correctly.
+- Confirm that the device has an internet connection.
+- Check whether the application displays a specific error message.
+- If the password may be incorrect, use the approved password reset process.
+- If multi-factor authentication behaves unexpectedly, do not approve the request; report it to IT.
+- If the issue continues, raise a helpdesk ticket with the application name, time of failure, and error message. Do not share credentials.
+
+2. VPN will not connect
+- Confirm that the internet connection is working.
+- Check that the company-approved VPN client is being used.
+- Close and reopen the VPN client, then try again.
+- Record the exact error message and note whether other users are affected.
+- Contact IT support if the problem continues. Do not disable security controls or install another VPN.
+
+3. Email is not syncing
+- Check the internet connection.
+- Confirm that the approved mail application is online and not showing an account warning.
+- Restart the mail application.
+- Check whether email works through the organization's approved webmail service, if available.
+- If the issue persists, report the device type, mail application, approximate start time, and any error message to IT.
+
+4. Application is slow or freezes
+- Check whether other applications and websites are also slow.
+- Save work if possible before closing an unresponsive application.
+- Restart the application and check whether the issue returns.
+- Record the application name, device type, time, and steps that reproduce the problem.
+- Report repeated or widespread problems to IT support.
+
+5. Network connection is unavailable
+- Check whether Wi-Fi or the network cable is connected.
+- Confirm that airplane mode is disabled.
+- If permitted, reconnect to the approved network.
+- Check whether other devices in the same location are affected.
+- If the connection remains unavailable, contact IT support and provide the location, device type, and observed symptoms.
+
+6. Suspicious pop-up or possible malware
+- Do not click the pop-up, install anything, or enter credentials.
+- Stop interacting with the suspicious message.
+- Report it immediately to the IT/security team through the approved channel.
+- Follow the security team's instructions. Do not attempt to remove suspected malware using unapproved tools.
+
+7. What to include in a troubleshooting ticket
+Include the affected application or device, a brief description, when the issue started, steps already tried, exact error text, and whether other users are affected. Attach screenshots only if permitted and after checking that they do not expose passwords, personal data, or confidential information.
+
+8. Escalation
+If an issue appears to involve unauthorized access, data exposure, malware, or a critical service outage, report it immediately through the designated urgent support channel. Do not wait to complete every troubleshooting step before reporting a suspected security incident.

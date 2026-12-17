@@ -1,0 +1,272 @@
+{
+  "generated_at": "2026-12-16T17:22:54.846264+00:00",
+  "provider": "extractive",
+  "model": "extractive-v1",
+  "metrics": {
+    "mean_recall_at_k": 0.9375,
+    "mean_reciprocal_rank": 1.0,
+    "faithfulness_mean": 0.9637,
+    "citation_precision": 1.0,
+    "no_answer_precision": 1.0,
+    "no_answer_recall": 1.0,
+    "answer_accuracy": 1.0
+  },
+  "per_question": [
+    {
+      "question_id": "leave-casual-days",
+      "question": "How many casual leave days do employees get per year?",
+      "answerable": true,
+      "retrieved_titles": [
+        "Day6_Leave_Policy.txt",
+        "Day6_Leave_Policy.txt",
+        "Day6_Leave_Policy.txt"
+      ],
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_retrieved": 1,
+        "relevant_expected": 1
+      },
+      "answer_excerpt": "Leave types and balance Every employee gets 12 days of casual leave (CL) and 8 days of sick leave (SL) per calendar year. Carry-over of unused leave Up to 5 days of unused casual leave can be carried over to the next yea",
+      "outcome": "guarded",
+      "faithfulness": 0.9230769230769231,
+      "citations_valid": 3,
+      "citations_invalid": 0,
+      "no_answer_detected": false,
+      "expected_terms_found": [
+        "12"
+      ],
+      "error": null,
+      "duration_ms": 1659.6
+    },
+    {
+      "question_id": "leave-carry-over",
+      "question": "How many unused casual leave days can be carried over to the next year?",
+      "answerable": true,
+      "retrieved_titles": [
+        "Day6_Leave_Policy.txt",
+        "Day6_Leave_Policy.txt",
+        "Day6_Leave_Policy.txt"
+      ],
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_retrieved": 1,
+        "relevant_expected": 1
+      },
+      "answer_excerpt": "Carry-over of unused leave Up to 5 days of unused casual leave can be carried over to the next year. Carry-over of unused leave Up to 5 days of unused casual leave can be carried over to the next year. Unused casual leav",
+      "outcome": "guarded",
+      "faithfulness": 0.92,
+      "citations_valid": 3,
+      "citations_invalid": 0,
+      "no_answer_detected": false,
+      "expected_terms_found": [
+        "5"
+      ],
+      "error": null,
+      "duration_ms": 1385.02
+    },
+    {
+      "question_id": "probation-leave",
+      "question": "Which leave type is allowed during probation?",
+      "answerable": true,
+      "retrieved_titles": [
+        "Day6_Leave_Policy.txt",
+        "Day6_Leave_Policy.txt"
+      ],
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_retrieved": 1,
+        "relevant_expected": 1
+      },
+      "answer_excerpt": "Leave during probation During the first 3 months (probation), employees can take sick leave only. Leave during probation During the first 3 months (probation), employees can take sick leave only. Leave during the notice ",
+      "outcome": "guarded",
+      "faithfulness": 0.8666666666666667,
+      "citations_valid": 2,
+      "citations_invalid": 0,
+      "no_answer_detected": false,
+      "expected_terms_found": [
+        "sick"
+      ],
+      "error": null,
+      "duration_ms": 1482.58
+    },
+    {
+      "question_id": "vpn-not-connecting",
+      "question": "VPN will not connect, what should I check?",
+      "answerable": true,
+      "retrieved_titles": [
+        "Technical_Troubleshooting_Guide.txt",
+        "Technical_Troubleshooting_Guide.txt",
+        "Technical_Troubleshooting_Guide.txt"
+      ],
+      "retrieval": {
+        "recall_at_k": 0.5,
+        "reciprocal_rank": 1.0,
+        "relevant_retrieved": 1,
+        "relevant_expected": 2
+      },
+      "answer_excerpt": "- Check that the company-approved VPN client is being used. - Check that the company-approved VPN client is being used. VPN will not connect - Confirm that the internet connection is working. VPN will not connect - Confi",
+      "outcome": "answered",
+      "faithfulness": 1.0,
+      "citations_valid": 3,
+      "citations_invalid": 0,
+      "no_answer_detected": false,
+      "expected_terms_found": [
+        "vpn"
+      ],
+      "error": null,
+      "duration_ms": 1396.5
+    },
+    {
+      "question_id": "password-reset-process",
+      "question": "What do I do if self-service password reset is unavailable?",
+      "answerable": true,
+      "retrieved_titles": [
+        "IT_Support_Policy.txt",
+        "IT_Support_Policy.txt",
+        "IT_Support_Policy.txt"
+      ],
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_retrieved": 1,
+        "relevant_expected": 1
+      },
+      "answer_excerpt": "document: IT_Support_Policy.txt\nlocation: chunk 3\nforgets their password, they should use the approved self-service password reset page. If self-service reset is unavailable, they should contact the IT helpdesk through t",
+      "outcome": "answered",
+      "faithfulness": 1.0,
+      "citations_valid": 3,
+      "citations_invalid": 0,
+      "no_answer_detected": false,
+      "expected_terms_found": [
+        "helpdesk"
+      ],
+      "error": null,
+      "duration_ms": 1345.71
+    },
+    {
+      "question_id": "working-hours",
+      "question": "What are the standard working hours?",
+      "answerable": true,
+      "retrieved_titles": [
+        "Employee_Handbook.txt",
+        "Employee_Handbook.txt"
+      ],
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_retrieved": 1,
+        "relevant_expected": 1
+      },
+      "answer_excerpt": "Working hours The standard working schedule is Monday to Friday, 9:00 AM to 6:00 PM, including a one-hour lunch break. Working hours The standard working schedule is Monday to Friday, 9:00 AM to 6:00 PM, including a one-",
+      "outcome": "answered",
+      "faithfulness": 1.0,
+      "citations_valid": 2,
+      "citations_invalid": 0,
+      "no_answer_detected": false,
+      "expected_terms_found": [
+        "9:00"
+      ],
+      "error": null,
+      "duration_ms": 1408.18
+    },
+    {
+      "question_id": "phishing-report",
+      "question": "How should a suspicious email be reported?",
+      "answerable": true,
+      "retrieved_titles": [
+        "IT_Support_Policy.txt",
+        "IT_Support_Policy.txt",
+        "IT_Support_Policy.txt"
+      ],
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_retrieved": 1,
+        "relevant_expected": 1
+      },
+      "answer_excerpt": "Priority guidance A suspected security incident, widespread service outage, or issue affecting a critical business service should be reported immediately through the designated urgent support channel. document: IT_Suppor",
+      "outcome": "answered",
+      "faithfulness": 1.0,
+      "citations_valid": 3,
+      "citations_invalid": 0,
+      "no_answer_detected": false,
+      "expected_terms_found": [
+        "report"
+      ],
+      "error": null,
+      "duration_ms": 1490.65
+    },
+    {
+      "question_id": "unanswerable-cafeteria",
+      "question": "What is served in the company cafeteria on Mondays?",
+      "answerable": false,
+      "retrieved_titles": [],
+      "retrieval": {
+        "recall_at_k": 0.0,
+        "reciprocal_rank": 0.0,
+        "relevant_retrieved": 0,
+        "relevant_expected": 0
+      },
+      "answer_excerpt": "The knowledge base does not contain sufficient information to answer this question. (no_relevant_sources)",
+      "outcome": "refused",
+      "faithfulness": null,
+      "citations_valid": 0,
+      "citations_invalid": 0,
+      "no_answer_detected": true,
+      "expected_terms_found": [],
+      "error": null,
+      "duration_ms": 1419.67
+    },
+    {
+      "question_id": "unanswerable-stock",
+      "question": "What will the company share price be next quarter?",
+      "answerable": false,
+      "retrieved_titles": [],
+      "retrieval": {
+        "recall_at_k": 0.0,
+        "reciprocal_rank": 0.0,
+        "relevant_retrieved": 0,
+        "relevant_expected": 0
+      },
+      "answer_excerpt": "The knowledge base does not contain sufficient information to answer this question. (no_relevant_sources)",
+      "outcome": "refused",
+      "faithfulness": null,
+      "citations_valid": 0,
+      "citations_invalid": 0,
+      "no_answer_detected": true,
+      "expected_terms_found": [],
+      "error": null,
+      "duration_ms": 1581.75
+    },
+    {
+      "question_id": "ticket-cannot-reset",
+      "question": "Historical tickets about users who cannot reset a password",
+      "answerable": true,
+      "retrieved_titles": [
+        "tickets_labelled.csv",
+        "tickets_labelled.csv",
+        "tickets_labelled.csv"
+      ],
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "relevant_retrieved": 1,
+        "relevant_expected": 1
+      },
+      "answer_excerpt": "document: tickets_labelled.csv\nlocation: row 347\nticket_id: T0346 | title: Cannot reset password | description: Several users say the reset email never arrives Customer called twice. document: tickets_labelled.csv\nlocati",
+      "outcome": "answered",
+      "faithfulness": 1.0,
+      "citations_valid": 3,
+      "citations_invalid": 0,
+      "no_answer_detected": false,
+      "expected_terms_found": [
+        "reset"
+      ],
+      "error": null,
+      "duration_ms": 1156.22
+    }
+  ]
+}

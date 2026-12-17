@@ -1,0 +1,33 @@
+SAMPLE IT SUPPORT POLICY
+Synthetic document for ResolveAI capstone training only.
+This document is fictional and is not an official company policy. Follow your actual organization's approved IT procedures where they differ.
+
+1. Raising an IT request
+Employees should report IT issues through the company helpdesk portal. Include a short title, a clear description, the affected device or application, the time the issue began, and any error message. Do not include passwords, one-time passcodes, or other secrets in a ticket.
+
+2. Password reset
+If an employee forgets their password, they should use the approved self-service password reset page. If self-service reset is unavailable, they should contact the IT helpdesk through the verified company support channel. IT staff must verify the employee's identity using the approved process before resetting an account.
+
+3. Multi-factor authentication
+Employees must not share authentication codes or approve sign-in prompts they did not initiate. If an unexpected multi-factor authentication request appears, deny it and report it to IT security immediately.
+
+4. Account access
+Access to company systems is granted according to job responsibilities and manager approval. Employees should request access through the helpdesk portal and identify the system and business reason. Employees must not use another person's account.
+
+5. VPN access
+Employees who need remote access to internal resources should use the company-approved VPN client. If the VPN fails, record the error message and contact IT support. Do not install unapproved VPN software or attempt to bypass access controls.
+
+6. Software installation
+Only software approved by the company may be installed on company-managed devices. Employees should submit a helpdesk request for new software. IT support may ask for the business purpose and manager approval.
+
+7. Email security and phishing
+Do not open unexpected attachments or enter credentials after following an unverified link. Report suspicious emails using the approved reporting method. Do not forward suspected phishing messages to colleagues.
+
+8. Lost or stolen devices
+Report a lost or stolen company device to IT support and the reporting manager as soon as possible. Do not attempt to locate or remotely access a device using unapproved tools.
+
+9. Priority guidance
+A suspected security incident, widespread service outage, or issue affecting a critical business service should be reported immediately through the designated urgent support channel. A single-user issue should be submitted through the normal helpdesk process. The helpdesk determines the final priority.
+
+10. Information required for support
+Provide relevant diagnostic details, but never include passwords, authentication codes, private keys, payment card details, or unnecessary personal information in a ticket.

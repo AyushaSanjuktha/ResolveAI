@@ -1,0 +1,1 @@
+"""AI intelligence layer: providers, grounding, guardrails, chat, LangGraph, MCP."""

@@ -1,0 +1,30 @@
+SAMPLE EMPLOYEE HANDBOOK
+Synthetic document for ResolveAI capstone training only.
+This handbook is fictional. It is not an official policy of any real company. If a rule is not covered here, employees should contact HR.
+
+1. Working hours
+The standard working schedule is Monday to Friday, 9:00 AM to 6:00 PM, including a one-hour lunch break. Team schedules may differ when approved by the reporting manager.
+
+2. Attendance
+Employees should record their attendance using the company attendance portal. If an employee expects to be late or cannot attend work, they should inform their reporting manager as early as possible.
+
+3. Breaks
+Employees may take reasonable short breaks during the workday. Teams should coordinate breaks to ensure customer support and essential operations remain covered.
+
+4. Work from home
+Employees may work from home only when their role permits it and their reporting manager has approved it. Employees working remotely must remain reachable during their agreed working hours and follow company information-security requirements.
+
+5. Public and company holidays
+The company holiday calendar is published in the HR portal. Employees should check the portal for the current year's holiday list. This handbook does not define the dates of individual holidays.
+
+6. Communication
+Employees should use approved company communication and collaboration tools for work-related discussions. Customer or employee confidential information must not be shared in public channels.
+
+7. Equipment
+Company-issued laptops and accessories should be used primarily for work. Employees must take reasonable care of equipment and report loss, theft, or damage to the IT support team promptly.
+
+8. Information security
+Employees must use strong, unique passwords and must not share passwords or one-time passcodes. Sensitive company information should only be stored in approved company systems.
+
+9. Questions and exceptions
+For questions about attendance, working arrangements, or exceptions to these guidelines, contact HR or the reporting manager. Do not assume an exception has been approved until confirmation is received.
