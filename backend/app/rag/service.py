@@ -296,7 +296,11 @@ async def search_knowledge(
         SearchResult(
             chunk_id=result.chunk_id,
             document_id=result.document_id,
-            document_title=result.metadata.get("original_filename") or result.metadata.get("document_title") or "Unknown document",
+            document_title=(
+                result.metadata.get("original_filename")
+                or result.metadata.get("document_title")
+                or "Unknown document"
+            ),
             content=result.content,
             score=result.score,
             rank=result.rank,
