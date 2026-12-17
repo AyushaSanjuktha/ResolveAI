@@ -10,6 +10,7 @@ from datetime import UTC, datetime
 from uuid import uuid4
 
 import sqlalchemy as sa
+
 from alembic import op
 
 revision: str = "20261216_0001"
@@ -145,12 +146,12 @@ def upgrade() -> None:
         ),
         sa.PrimaryKeyConstraint("id", name=op.f("pk_tickets")),
     )
-    op.create_index(op.f("ix_tickets_assignee_id"), "tickets", ["assignee_id"], unique=False)
-    op.create_index("ix_tickets_assignee_status", "tickets", ["assignee_id", "status"], unique=False)
-    op.create_index(op.f("ix_tickets_category"), "tickets", ["category"], unique=False)
-    op.create_index(op.f("ix_tickets_created_by_id"), "tickets", ["created_by_id"], unique=False)
+    op.create_index(op.f("ix_tickets_assignee_id"), "tickets", ["assignee_id"], unique=False)  # noqa: E501
+    op.create_index("ix_tickets_assignee_status", "tickets", ["assignee_id", "status"], unique=False)  # noqa: E501
+    op.create_index(op.f("ix_tickets_category"), "tickets", ["category"], unique=False)  # noqa: E501
+    op.create_index(op.f("ix_tickets_created_by_id"), "tickets", ["created_by_id"], unique=False)  # noqa: E501
     op.create_index(
-        "ix_tickets_creator_created_at", "tickets", ["created_by_id", "created_at"], unique=False
+        "ix_tickets_creator_created_at", "tickets", ["created_by_id", "created_at"], unique=False  # noqa: E501
     )
     op.create_index(
         op.f("ix_tickets_first_response_due_at"),

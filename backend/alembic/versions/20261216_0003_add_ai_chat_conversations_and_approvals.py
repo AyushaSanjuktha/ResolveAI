@@ -8,6 +8,7 @@ Create Date: 2026-12-16 02:00:00+00:00
 from collections.abc import Sequence
 
 import sqlalchemy as sa
+
 from alembic import op
 
 revision: str = "20261216_0003"
@@ -75,7 +76,7 @@ def upgrade() -> None:
         ["conversation_id", "created_at"],
         unique=False,
     )
-    op.create_index(op.f("ix_messages_conversation_id"), "messages", ["conversation_id"], unique=False)
+    op.create_index(op.f("ix_messages_conversation_id"), "messages", ["conversation_id"], unique=False)  # noqa: E501
     op.create_index(op.f("ix_messages_outcome"), "messages", ["outcome"], unique=False)
 
     op.create_table(
@@ -97,9 +98,9 @@ def upgrade() -> None:
         ["message_id", "source_index"],
         unique=False,
     )
-    op.create_index(op.f("ix_message_citations_chunk_id"), "message_citations", ["chunk_id"], unique=False)
-    op.create_index(op.f("ix_message_citations_document_id"), "message_citations", ["document_id"], unique=False)
-    op.create_index(op.f("ix_message_citations_message_id"), "message_citations", ["message_id"], unique=False)
+    op.create_index(op.f("ix_message_citations_chunk_id"), "message_citations", ["chunk_id"], unique=False)  # noqa: E501
+    op.create_index(op.f("ix_message_citations_document_id"), "message_citations", ["document_id"], unique=False)  # noqa: E501
+    op.create_index(op.f("ix_message_citations_message_id"), "message_citations", ["message_id"], unique=False)  # noqa: E501
 
     op.create_table(
         "approval_requests",
@@ -130,16 +131,16 @@ def upgrade() -> None:
         ),
         sa.PrimaryKeyConstraint("id", name=op.f("pk_approval_requests")),
     )
-    op.create_index(op.f("ix_approval_requests_action"), "approval_requests", ["action"], unique=False)
+    op.create_index(op.f("ix_approval_requests_action"), "approval_requests", ["action"], unique=False)  # noqa: E501
     op.create_index(
         "ix_approval_requests_status_created",
         "approval_requests",
         ["status", "created_at"],
         unique=False,
     )
-    op.create_index(op.f("ix_approval_requests_requested_by_id"), "approval_requests", ["requested_by_id"], unique=False)
-    op.create_index(op.f("ix_approval_requests_resource_id"), "approval_requests", ["resource_id"], unique=False)
-    op.create_index(op.f("ix_approval_requests_status"), "approval_requests", ["status"], unique=False)
+    op.create_index(op.f("ix_approval_requests_requested_by_id"), "approval_requests", ["requested_by_id"], unique=False)  # noqa: E501
+    op.create_index(op.f("ix_approval_requests_resource_id"), "approval_requests", ["resource_id"], unique=False)  # noqa: E501
+    op.create_index(op.f("ix_approval_requests_status"), "approval_requests", ["status"], unique=False)  # noqa: E501
 
 
 def downgrade() -> None:

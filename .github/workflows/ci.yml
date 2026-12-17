@@ -44,7 +44,7 @@ jobs:
       - name: Install backend dependencies
         working-directory: ./backend
         run: |
-          uv pip install --system .[dev,test]
+          uv pip install --system . --group dev
 
       - name: Run Ruff linter
         working-directory: ./backend

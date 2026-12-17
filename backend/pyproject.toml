@@ -2,7 +2,6 @@
 name = "resolveai-backend"
 version = "0.1.0"
 description = "ResolveAI FastAPI backend foundation with authentication, RBAC, ticketing, and SLA tracking."
-readme = "../README.md"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "alembic>=1.14.0",
@@ -24,6 +23,13 @@ dependencies = [
     "sqlalchemy[asyncio]>=2.0.36",
     "uvicorn[standard]>=0.34.0",
 ]
+
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
 
 [dependency-groups]
 dev = [
