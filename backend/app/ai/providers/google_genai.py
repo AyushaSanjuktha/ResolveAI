@@ -21,7 +21,7 @@ class GoogleGenAIProvider(LLMProvider):
     """Answer generation backed by the Google Gen AI SDK."""
 
     name = "google_genai"
-    model = "gemini-2.5-flash"
+    model = "gemini-3.5-flash-lite"
 
     def __init__(self) -> None:
         self._client: genai.Client | None = None

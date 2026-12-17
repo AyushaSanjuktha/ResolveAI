@@ -27,10 +27,11 @@ services:
       - APP_ENV=production
       - DEBUG=false
       - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-resolveai}:${POSTGRES_PASSWORD:-change-me-postgres-password}@postgres:5432/${POSTGRES_DB:-resolveai}
-      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-change-me-to-a-long-random-secret}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
       - KNOWLEDGE_BASE_DIR=/app/knowledge_base
       - UPLOAD_DIR=/app/uploads
       - LLM_PROVIDER=${LLM_PROVIDER:-extractive}
+      - LLM_MODEL=${LLM_MODEL:-gemini-3.5-flash-lite}
       - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
       - MCP_ENABLED=true
     ports:

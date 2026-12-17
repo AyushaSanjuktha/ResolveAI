@@ -91,13 +91,18 @@ def dense_retrieve(
         chunk_vec = embedding if isinstance(embedding, list) else list(embedding)
         score = _cosine(query_vec, chunk_vec)
         if score >= min_score:
+            meta = dict(getattr(chunk, "metadata_json", {}) or {})
+            meta.setdefault("chunk_index", getattr(chunk, "chunk_index", 0))
+            if hasattr(chunk, "document") and chunk.document:
+                meta.setdefault("original_filename", chunk.document.original_filename)
+                meta.setdefault("document_title", chunk.document.title)
             results.append(
                 RetrievalResult(
                     chunk_id=str(chunk.id),
                     document_id=str(chunk.document_id),
                     content=chunk.content,
                     score=score,
-                    metadata=getattr(chunk, "metadata_json", {}) or {},
+                    metadata=meta,
                     is_bm25=False,
                 )
             )
@@ -126,18 +131,25 @@ def bm25_retrieve(
     ]
     ranked.sort(key=lambda item: item[1], reverse=True)
 
-    return [
-        RetrievalResult(
-            chunk_id=str(chunk.id),
-            document_id=str(chunk.document_id),
-            content=chunk.content,
-            score=score,
-            rank=index + 1,
-            metadata=getattr(chunk, "metadata_json", {}) or {},
-            is_bm25=True,
+    results_list = []
+    for index, (chunk, score) in enumerate(ranked[:top_k]):
+        meta = dict(getattr(chunk, "metadata_json", {}) or {})
+        meta.setdefault("chunk_index", getattr(chunk, "chunk_index", 0))
+        if hasattr(chunk, "document") and chunk.document:
+            meta.setdefault("original_filename", chunk.document.original_filename)
+            meta.setdefault("document_title", chunk.document.title)
+        results_list.append(
+            RetrievalResult(
+                chunk_id=str(chunk.id),
+                document_id=str(chunk.document_id),
+                content=chunk.content,
+                score=score,
+                rank=index + 1,
+                metadata=meta,
+                is_bm25=True,
+            )
         )
-        for index, (chunk, score) in enumerate(ranked[:top_k])
-    ]
+    return results_list
 
 
 def rrf_fuse(
@@ -169,20 +181,28 @@ def rerank_results(
     if not results:
         return []
     if len(results) == 1:
+        results[0].score = 1.0
         return results
 
     model = get_reranker_model()
     # fastembed cross-encoder API: rerank(query, documents)
-    scores = model.rerank(query, [result.content for result in results])
+    raw_scores = list(model.rerank(query, [result.content for result in results]))
+    valid_scores = [float(s) for s in raw_scores if s is not None]
+    if not valid_scores:
+        return []
+
+    min_s = min(valid_scores)
+    max_s = max(valid_scores)
+    span = max_s - min_s if max_s != min_s else 1.0
 
     scored: list[tuple[RetrievalResult, float]] = []
-    for result, score in zip(results, scores, strict=False):
+    for result, score in zip(results, raw_scores, strict=False):
         if score is None:
             continue
-        # Replace the pre-rerank score so the final ranking reports a
-        # consistent, comparable relevance score.
-        result.score = float(score)
-        scored.append((result, float(score)))
+        # Min-max normalize cross-encoder scores to [0.0, 1.0] range
+        norm_score = (float(score) - min_s) / span
+        result.score = norm_score
+        scored.append((result, norm_score))
     scored.sort(key=lambda item: item[1], reverse=True)
     return [result for result, _ in scored[:top_k]]
 

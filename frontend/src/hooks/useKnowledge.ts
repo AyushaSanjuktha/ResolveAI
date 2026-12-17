@@ -12,10 +12,11 @@ import type {
 export const SUPPORTED_EXTENSIONS = [".pdf", ".docx", ".txt", ".csv"] as const;
 export const ACCEPT_ATTRIBUTE = SUPPORTED_EXTENSIONS.join(",");
 
-export function useDocuments(category?: string, status?: string) {
+export function useDocuments(category?: string, status?: string, enabled = true) {
   return useQuery<{ total: number; items: KnowledgeDocument[] }, Error>({
     queryKey: ["documents", category, status],
     queryFn: () => knowledgeApi.fetchDocuments(category, status),
+    enabled,
   });
 }
 

@@ -28,7 +28,7 @@ from app.db.session import create_engine_and_sessionmaker
 from app.models.knowledge import DocumentChunk, KnowledgeDocument
 from app.models.user import User
 
-DEFAULT_ACTOR_EMAIL = "evaluation@resolveai.local"
+DEFAULT_ACTOR_EMAIL = "evaluation@resolveai.com"
 
 
 async def ensure_actor(db: AsyncSession) -> User:

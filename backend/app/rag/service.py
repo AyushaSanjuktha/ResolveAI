@@ -8,6 +8,7 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 from starlette.datastructures import UploadFile
 
 from app.core.config import get_settings
@@ -273,7 +274,7 @@ async def search_knowledge(
 ) -> SearchResponse:
     """Hybrid (BM25 + dense + RRF + rerank) search over indexed chunks."""
     settings = get_settings()
-    statement = select(DocumentChunk)
+    statement = select(DocumentChunk).options(selectinload(DocumentChunk.document))
     if category:
         statement = statement.where(DocumentChunk.category == category.lower())
 
@@ -295,7 +296,7 @@ async def search_knowledge(
         SearchResult(
             chunk_id=result.chunk_id,
             document_id=result.document_id,
-            document_title=result.metadata.get("original_filename", "Unknown document"),
+            document_title=result.metadata.get("original_filename") or result.metadata.get("document_title") or "Unknown document",
             content=result.content,
             score=result.score,
             rank=result.rank,

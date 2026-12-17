@@ -22,7 +22,7 @@ const PRIORITY_ORDER: TicketPriority[] = ["critical", "high", "medium", "low"];
 export default function DashboardPage() {
   const { user, isStaff } = useAuth();
 
-  const tickets = useTickets({ page: 1, page_size: 500 });
+  const tickets = useTickets({ page: 1, page_size: 100 });
   const slaSummary = useSLASummary();
   const documents = useDocuments();
 

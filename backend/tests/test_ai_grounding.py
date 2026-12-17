@@ -160,3 +160,22 @@ def test_evidence_from_search_numbers_and_orders_by_rank() -> None:
     assert [item.index for item in evidence] == [1, 2]
     assert evidence[0].document_title == "A.txt"
     assert evidence[1].document_title == "B.txt"
+
+
+def test_evidence_from_search_missing_metadata_fallback() -> None:
+    from types import SimpleNamespace
+
+    results = [
+        SimpleNamespace(
+            chunk_id=str(uuid.uuid4()),
+            document_id=str(uuid.uuid4()),
+            content="missing metadata",
+            score=0.9,
+            rank=1,
+            metadata=None,
+        ),
+    ]
+    evidence = grounding.evidence_from_search(results)
+    assert len(evidence) == 1
+    assert evidence[0].document_title == "Unknown document"
+    assert evidence[0].location_label == "chunk ?"

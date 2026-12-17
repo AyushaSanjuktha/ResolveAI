@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     MAX_UPLOAD_SIZE_MB: int = Field(default=10, ge=1, le=100)
     RAG_ENABLED: bool = True
     LLM_PROVIDER: str = "google_genai"
-    LLM_MODEL: str = "gemini-2.5-flash"
+    LLM_MODEL: str = "gemini-3.5-flash-lite"
     LLM_TEMPERATURE: float = Field(default=0.2, ge=0.0, le=1.0)
     LLM_MAX_OUTPUT_TOKENS: int = Field(default=1024, ge=64, le=8192)
     GOOGLE_API_KEY: str | None = None

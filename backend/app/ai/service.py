@@ -65,7 +65,7 @@ def _retrieve(
     async def _node(question: str, state: GraphState) -> list[grounding.Evidence]:
         from app.models.knowledge import DocumentChunk
 
-        statement = select(DocumentChunk)
+        statement = select(DocumentChunk).options(selectinload(DocumentChunk.document))
         if category:
             statement = statement.where(DocumentChunk.category == category.lower())
         chunks = (await db.scalars(statement)).all()

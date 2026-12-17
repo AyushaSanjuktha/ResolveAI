@@ -283,3 +283,29 @@ async def test_ticket_assignment_status_transitions_comments_and_history(
         "resolved",
         "closed",
     ]
+
+
+async def test_ticket_creator_and_assignee_email_validation(
+    client: AsyncClient,
+    create_user,
+    auth_headers,
+) -> None:
+    user = await create_user(
+        email="manager.user@resolveai.com",
+        role=UserRole.MANAGER,
+        full_name="Valid TLD Manager",
+    )
+
+    res = await client.post(
+        "/api/v1/tickets",
+        json={
+            "title": "Valid email test ticket",
+            "description": "Testing ticket response serialization with valid email domain.",
+            "category": "it_support",
+            "priority": "medium",
+        },
+        headers=auth_headers(user),
+    )
+    assert res.status_code == 201
+    data = res.json()
+    assert data["creator"]["email"] == "manager.user@resolveai.com"

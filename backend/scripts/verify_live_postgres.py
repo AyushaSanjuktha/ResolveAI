@@ -44,7 +44,7 @@ async def verify_live_postgres() -> None:
         print(" [OK] Database connectivity verified.")
 
         # 2. Authentication & RBAC / User persistence
-        test_email = f"live_test_user_{uuid4().hex[:6]}@resolveai.local"
+        test_email = f"live_test_user_{uuid4().hex[:6]}@resolveai.com"
         user = User(
             email=test_email,
             full_name="Live Test User",

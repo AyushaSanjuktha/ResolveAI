@@ -77,15 +77,18 @@ def evidence_from_search(
     evidence: list[Evidence] = []
     for position, result in enumerate(ordered, start=1):
         metadata = dict(getattr(result, "metadata", None) or {})
+        document_title = str(
+            metadata.get("original_filename")
+            or metadata.get("document_title")
+            or getattr(result, "document_title", None)
+            or "Unknown document"
+        )
         evidence.append(
             Evidence(
                 index=position,
                 chunk_id=str(result.chunk_id),
                 document_id=str(result.document_id),
-                document_title=str(
-                    metadata.get("original_filename")
-                    or getattr(result, "document_title", "Unknown document")
-                ),
+                document_title=document_title,
                 source_ref=metadata.get("source", ""),
                 content=str(result.content),
                 score=float(getattr(result, "score", 0.0) or 0.0),

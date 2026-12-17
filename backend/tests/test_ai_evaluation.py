@@ -439,7 +439,7 @@ class TestGoogleProviderWithStub:
 
         # System instructions travel in their own parameter, never as content.
         assert captured["config"].system_instruction == "SYSTEM RULES"
-        assert captured["model"] == "gemini-2.5-flash"
+        assert captured["model"] == "gemini-3.5-flash-lite"
         assert "earlier" in captured["contents"]
         assert "<retrieved_context>" in captured["contents"]
         assert "<user_question>" in captured["contents"]
